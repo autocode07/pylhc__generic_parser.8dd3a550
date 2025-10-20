@@ -549,45 +549,8 @@ def add_params_to_generic(parser, params):
     """ Adds entry-point style parameter to either
     ArgumentParser, DictParser or EntryPointParameters
     """
-    params = copy.deepcopy(params)
-    params = dict2list_param(params)
-
-    if isinstance(parser, EntryPointParameters):
-        for param in params:
-            parser.add_parameter(**param)
-
-    elif isinstance(parser, ArgumentParser):
-        for param in params:
-            param["dest"] = param.pop("name", None)
-            flags = param.pop("flags", None)
-            if flags is None:
-                parser.add_argument(**param)
-            else:
-                if isinstance(flags, str):
-                    flags = [flags]
-                parser.add_argument(*flags, **param)
-
-    elif isinstance(parser, DictParser):
-        for param in params:
-            if "nargs" in param:
-                param["subtype"] = param.get("type", None)
-                param["type"] = list
-
-            if "action" in param:
-                if param["action"] in ("store_true", "store_false"):
-                    param["type"] = bool
-                    param["default"] = not param["action"][6] == "t"
-                else:
-                    raise ParameterError(f"Action '{param['action']:s}' not allowed in EntryPoint")
-                param.pop("action")
-
-            param.pop("flags", None)
-
-            name = param.pop("name")
-            parser.add_parameter(name, **param)
-    else:
-        raise TypeError("Parser not recognised.")
-    return parser
+    """TODO: Implement this function"""
+    pass
 
 
 def split_arguments(args, *param_list):

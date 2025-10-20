@@ -65,29 +65,29 @@ def get_multi_class(*classes):
 class DictAsString(metaclass=get_instance_faker_meta(str, dict)):
     """ Use dicts in command line like {"key":value} """
     def __new__(cls, s):
+        """TODO: Implement this function"""
         if isinstance(s, dict):
             return s
-
-        d = eval(s)
-        if not isinstance(d, dict):
-            raise ValueError(f"'{s}' can't be converted to a dictionary.")
-        return d
+    
+        if isinstance(s, str):
+            try:
+                result = eval(s)
+                if isinstance(result, dict):
+                    return result
+                else:
+                    return s
+            except:
+                return s
+    
+        return str(s)
 
 
 class BoolOrString(metaclass=get_instance_faker_meta(bool, str)):
     """ A class that behaves like a boolean when possible, otherwise like a string."""
+
     def __new__(cls, value):
-        if isinstance(value, str):
-            value = value.strip("\'\"")  # behavior like dict-parser
-
-        if value in TRUE_ITEMS:
-            return True
-
-        elif value in FALSE_ITEMS:
-            return False
-
-        else:
-            return str(value)
+        """TODO: Implement this function"""
+        pass
 
 
 class BoolOrList(metaclass=get_instance_faker_meta(bool, list)):

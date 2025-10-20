@@ -49,23 +49,8 @@ class DotDict(dict):
 
 def print_dict_tree(dictionary, name='Dictionary', print_fun=LOG.info):
     """ Prints a dictionary as a tree """
-    def print_tree(tree, level_char):
-        for i, key in enumerate(sorted(tree.keys())):
-            if i == len(tree) - 1:
-                node_char = _TC['L'] + _TC['-']
-                level_char_pp = level_char + '   '
-            else:
-                node_char = _TC['S'] + _TC['-']
-                level_char_pp = level_char + _TC['|'] + '  '
-
-            if isinstance(tree[key], dict):
-                print_fun(f"{level_char:s}{node_char:s} {str(key):s}")
-                print_tree(tree[key], level_char_pp)
-            else:
-                print_fun(f"{level_char:s}{node_char:s} {str(key):s}: {str(tree[key]):s}")
-
-    print_fun('{:s}:'.format(name))
-    print_tree(dictionary, '')
+    """TODO: Implement this function"""
+    pass
 
 
 def get_subdict(full_dict, keys, strict=True):

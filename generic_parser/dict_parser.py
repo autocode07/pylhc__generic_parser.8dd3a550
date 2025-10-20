@@ -30,17 +30,8 @@ class DictParser(object):
             dictionary: Preconfigured Dictionary for parsing
             strict: Strict Parsers don't accept unknown options. If False, it just logs the names.
         """
-        self.strict = strict
-
-        if dictionary:
-            self._validate_parameters(dictionary)
-            self.dictionary = dictionary
-        else:
-            self.dictionary = {}
-
-    #########################
-    # Static Methods (private)
-    #########################
+        """TODO: Implement this function"""
+        pass
 
     @staticmethod
     def _validate_parameters(dictionary):
@@ -49,31 +40,8 @@ class DictParser(object):
         Args:
             dictionary: Dictionary to validate
         """
-        # Helper ------------------------------------------
-        def _check_key(key, param):
-            """ Checks if key coincides with param.name. """
-            if key != param.name:
-                raise ParameterError(f"'{key:s}': Key and name need to be the same.")
-
-        # Main --------------------------------------------
-        if len(dictionary) == 0:
-            raise ParameterError()
-
-        for key in dictionary:
-            param = dictionary[key]
-            if isinstance(param, dict):
-                try:
-                    DictParser._validate_parameters(param)
-                except ParameterError as e:
-                    # Build error message recursively, to find key in structure
-                    if len(e.args):
-                        e.args = (f"'{key}.{e.args[0][1:]:s}",)
-                        raise
-                    raise ParameterError(f"'{key}' is not a valid entry.")
-            elif not isinstance(param, Parameter):
-                raise ParameterError(f"'{key}' is not a valid entry.")
-            else:
-                _check_key(key, param)
+        """TODO: Implement this function"""
+        pass
 
     @staticmethod
     def _check_value(key, arg_dict, param_dict):
@@ -87,53 +55,8 @@ class DictParser(object):
         Returns:
             The appropriate value for arg_dict[key]
         """
-        param = param_dict[key]
-        if not arg_dict or key not in arg_dict:
-            if param.required:
-                raise ArgumentError(f"'{key:s}' required in options.\n"
-                                    f"Help: {param.help:s}")
-            return param.default
-
-        opt = arg_dict[key]
-        if opt is None:
-            if param.required:
-                raise ArgumentError(f"'{key:s}' required in options.\n"
-                                    f"Help: {param.help:s}")
-            return opt
-
-        if param.type and not isinstance(opt, param.type):
-            raise ArgumentError(f"'{key:s}' is not of type {param.type.__name__:s}.\n"
-                                f"Help: {param.help:s}")
-
-        if param.type == list:
-            if param.nargs:
-                if isinstance(param.nargs, int) and not param.nargs == len(opt):
-                    raise ArgumentError(f"'{key:s}' should be list of length {param.nargs:d},"
-                                        f" instead it was of length {len(opt):d}.\n"
-                                        f"Help: {param.help:s}")
-
-                if param.nargs == argparse.ONE_OR_MORE and not len(opt):
-                    raise ArgumentError(f"'{key:s}' should be list of length >= 1,"
-                                        f" instead it was of length {len(opt):d}.\n"
-                                        f"Help: {param.help:s}")
-
-            if param.subtype:
-                for idx, item in enumerate(opt):
-                    if not isinstance(item, param.subtype):
-                        raise ArgumentError(f"Item {idx:d} of '{key:s}'"
-                                            f" is not of type '{param.subtype.__name__:s}'.\n"
-                                            f"Help: {param.help:s}")
-
-            if param.choices and any([o for o in opt if o not in param.choices]):
-                raise ArgumentError(f"All elements of '{key:s}' need to be one of "
-                                    f"'{param.choices:}', instead the list was {opt:s}.\n"
-                                    f"Help: {param.help:s}")
-
-        elif param.choices and opt not in param.choices:
-            raise ArgumentError(f"'{key:s}' needs to be one of '{param.choices:}', "
-                                f"instead it was {opt:s}.\n"
-                                f"Help: {param.help:s}")
-        return opt
+        """TODO: Implement this function"""
+        pass
 
     def _parse_arguments(self, arg_dict, param_dict):
         """ Use parse_arguments()!
@@ -146,39 +69,8 @@ class DictParser(object):
         Returns:
             Dictionary with parsed arguments, i.e. the options
         """
-        checked_dict = DotDict()
-        for key in param_dict:
-            if isinstance(param_dict[key], Parameter):
-                checked_dict[key] = DictParser._check_value(key, arg_dict, param_dict)
-            elif isinstance(param_dict[key], dict):
-                try:
-                    if not arg_dict or not (key in arg_dict):
-                        checked_dict[key] = self._parse_arguments({}, param_dict[key])[0]
-                    else:
-                        checked_dict[key] = self._parse_arguments(arg_dict[key], param_dict[key])[0]
-                except ArgumentError as e:
-                    old_msg = ""
-                    if len(e.args):
-                        old_msg = e.args[0][1:]
-                    if old_msg.startswith("'"):
-                        e.args = (f"'{key}.{old_msg[1:]:s}",)
-                    else:
-                        e.args = (f"'{key}' has {old_msg:s}",)
-                    raise
-
-            arg_dict.pop(key, None)  # Default value avoids KeyError
-
-        if len(arg_dict) > 0:
-            error_message = f"Unknown Options: '{list(arg_dict.keys())}'."
-            if self.strict:
-                raise ArgumentError(error_message)
-            LOG.debug(error_message)
-
-        return checked_dict, arg_dict
-
-    #########################
-    # Public Methods
-    #########################
+        """TODO: Implement this function"""
+        pass
 
     def parse_arguments(self, arguments):
         """ Parse a given argument dictionary and return parsed options.
@@ -189,10 +81,8 @@ class DictParser(object):
         Return:
             Options [, Unknown Options]
         """
-        checked = self._parse_arguments(copy.deepcopy(arguments), self.dictionary)
-        if self.strict:
-            return checked[0]
-        return checked
+        """TODO: Implement this function"""
+        pass
 
     def parse_config_items(self, items):
         """ Parse a list of (name, value) items, where the values are all strings.
@@ -203,8 +93,8 @@ class DictParser(object):
         Returns:
             Parsed options
         """
-        options = self._convert_config_items(items)
-        return self.parse_arguments(options)
+        """TODO: Implement this function"""
+        pass
 
     def add_parameter(self, param, **kwargs):
         """ Adds an parameter to the parser.
@@ -219,11 +109,8 @@ class DictParser(object):
         Returns:
             This object
         """
-        loc = kwargs.pop('loc', None)
-        if not isinstance(param, Parameter):
-            param = Parameter(param, **kwargs)
-        self._add_param_to_dict(param, loc)
-        return self
+        """TODO: Implement this function"""
+        pass
 
     def add_parameter_dict(self, dictionary, loc):
         """ Appends a complete subdictionary to existing argument structure at node 'loc'.
@@ -235,56 +122,17 @@ class DictParser(object):
         Returns:
             This object
         """
-        fields = loc.split('.')
-        name = fields[-1]
-        sub_dict = self._traverse_dict('.'.join(fields[:-1]))
-
-        if name in sub_dict:
-            raise ParameterError(f"'{name}' already exists in parser!")
-
-        self._validate_parameters(dictionary)
-        sub_dict[name] = dictionary
-        return self
+        """TODO: Implement this function"""
+        pass
 
     def help(self):
-        # TODO: Print Help-Message
+        """TODO: Implement this function"""
         pass
 
     def tree(self):
         """ Prints the current Parameter-Tree (I made dis :) ) """
-        def print_tree(tree, level_char):
-            for i, key in enumerate(sorted(tree.keys())):
-                if i == len(tree) - 1:
-                    node_char = _TC['L'] + _TC['-']
-                    level_char_pp = level_char + '   '
-                else:
-                    node_char = _TC['S'] + _TC['-']
-                    level_char_pp = level_char + _TC['|'] + '  '
-                LOG.info(f"{level_char:s}{node_char:s} {key:s}")
-                if isinstance(tree[key], dict):
-                    print_tree(tree[key], level_char_pp)
-                else:
-                    leaf = tree[key]
-                    LOG.info(f"{level_char_pp + _TC['S'] + _TC['-']:s}"
-                             f" Required: {leaf.required}")
-
-                    LOG.info(f"{level_char_pp + _TC['S'] + _TC['-']:s}"
-                             f" Default: {leaf.default}")
-
-                    LOG.info(f"{level_char_pp + _TC['S'] + _TC['-']:s}"
-                             f" Type: {leaf.type.__name__ if leaf.type else 'None'}")
-
-                    LOG.info(f"{level_char_pp + _TC['S'] + _TC['-']:s}"
-                             f" Choices: {leaf.choices}")
-
-                    LOG.info(f"{level_char_pp + _TC['L'] + _TC['-']:s}"
-                             f" Help: {leaf.help:s}")
-        LOG.info('Parameter Dictionary')
-        print_tree(self.dictionary, '')
-
-    #########################
-    # Private Methods
-    #########################
+        """TODO: Implement this function"""
+        pass
 
     def _add_param_to_dict(self, param, loc=None):
         """ Adds and parameter to the parameter dictionary.
@@ -298,11 +146,8 @@ class DictParser(object):
         Returns:
             This object
         """
-        sub_dict = self._traverse_dict(loc)
-        if param.name in sub_dict:
-            raise ParameterError(f"'{param.name:s}' already exists in parser!")
-        sub_dict[param.name] = param
-        return self
+        """TODO: Implement this function"""
+        pass
 
     def _traverse_dict(self, loc=None):
         """ Traverses the dictionary to the subdict defined by loc.
@@ -315,55 +160,13 @@ class DictParser(object):
         Returns:
             Sub-dictionary
         """
-        d = self.dictionary
-        if loc:
-            traverse = loc.split('.')
-            for i, t in enumerate(traverse):
-                try:
-                    d = d[t]
-                except KeyError:
-                    d[t] = {}
-                    d = d[t]
-                if isinstance(d, Parameter):
-                    raise ParameterError(
-                        "'{:s}' is already an argument and hence cannot be a subdict.".format(
-                            '.'.join(traverse[:i] + [t])))
-        return d
+        """TODO: Implement this function"""
+        pass
 
     def _convert_config_items(self, items):
         """ Converts items list to a dictionary with types already in place """
-        def evaluate(name, item):
-            try:
-                return eval(item)  # sorry for using that
-            except (NameError, SyntaxError):
-                raise ArgumentError(f"Could not evaluate argument '{name:s}', unknown '{item:s}'")
-
-        def eval_type(my_type, item):
-            if issubclass(my_type, str):
-                return my_type(item.strip("\'\""))
-            if issubclass(my_type, bool):
-                return bool(eval(item))
-            else:
-                return my_type(item)
-
-        out = {}
-        for name, value in items:
-            if name in self.dictionary:
-                arg = self.dictionary[name]
-                if arg.type == list:
-                    value = evaluate(name, value)
-                    if arg.subtype:
-                        for idx, entry in enumerate(value):
-                            value[idx] = eval_type(arg.subtype, entry)
-                elif arg.type:
-                    value = eval_type(arg.type, value)
-                else:
-                    value = evaluate(name, value)
-                out[name] = value
-            else:
-                # could check self.strict here, but result is passed to get checked anyway
-                out[name] = evaluate(name, value)
-        return out
+        """TODO: Implement this function"""
+        pass
 
 
 # Helper Classes ###############################################################
