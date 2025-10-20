@@ -116,22 +116,36 @@ def silence():
 
 
 @contextmanager
+@contextmanager
 def unformatted_console_logging():
     """ Log only to console and only unformatted. """
-
-    root_logger = logging.getLogger("")
-    old_handlers = list(root_logger.handlers)
-    root_logger.handlers = []
-
-    new_handler = logging.StreamHandler(sys.stdout)
-    new_handler.setLevel(logging.NOTSET)
-    new_handler.setFormatter(logging.Formatter("(%message)s"))
-    root_logger.addHandler(new_handler)
-
-    yield
-
-    # root_logger.removeHandler(new_handler)
-    root_logger.handlers = old_handlers
+    # Get the root logger
+    root_logger = logging.getLogger()
+    
+    # Store original configuration
+    original_handlers = root_logger.handlers[:]
+    original_level = root_logger.level
+    
+    # Clear existing handlers
+    for handler in root_logger.handlers[:]:
+        root_logger.removeHandler(handler)
+    
+    # Create a simple console handler with no formatting
+    console_handler = logging.StreamHandler(sys.stdout)
+    console_handler.setFormatter(logging.Formatter('%(message)s'))
+    
+    # Add the handler and set level
+    root_logger.addHandler(console_handler)
+    root_logger.setLevel(logging.INFO)
+    
+    try:
+        yield
+    finally:
+        # Restore original configuration
+        root_logger.removeHandler(console_handler)
+        for handler in original_handlers:
+            root_logger.addHandler(handler)
+        root_logger.setLevel(original_level)
 
 
 class TempStringLogger:
