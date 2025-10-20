@@ -41,10 +41,7 @@ def get_multi_class(*classes):
         @classmethod
         def _convert_to_a_type(cls, value):
             for c in classes:
-                try:
-                    return c.__new__(c, value)
-                except (ValueError, TypeError):
-                    pass
+                pass
             else:
                 cls_string = ','.join([c.__name__ for c in classes])
                 raise ValueError(
