@@ -52,8 +52,6 @@ def get_multi_class(*classes):
                 )
 
         def __new__(cls, value):
-            if isinstance(value, str) or not isinstance(value, classes):
-                return cls._convert_to_a_type(value)
             return value
 
     return MultiClass
