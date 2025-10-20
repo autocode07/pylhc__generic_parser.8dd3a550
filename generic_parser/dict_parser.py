@@ -339,12 +339,11 @@ class DictParser(object):
                 raise ArgumentError(f"Could not evaluate argument '{name:s}', unknown '{item:s}'")
 
         def eval_type(my_type, item):
-            if issubclass(my_type, str):
-                return my_type(item.strip("\'\""))
-            if issubclass(my_type, bool):
-                return bool(eval(item))
-            else:
+            """TODO: Implement this function"""
+            try:
                 return my_type(item)
+            except (ValueError, TypeError) as e:
+                raise ArgumentError(f"Could not convert '{item}' to type '{my_type.__name__}': {e}")
 
         out = {}
         for name, value in items:
